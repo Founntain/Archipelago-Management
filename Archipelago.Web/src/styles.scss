@@ -1,0 +1,27 @@
+@use 'styling/colors' as *;
+@use 'styling/base' as *;
+
+html{
+  color: $text-color;
+}
+
+html, body {
+  @extend .normal-text;
+
+  border: none;
+}
+
+body {
+  margin: auto;
+
+  background-color: $background-color !important;
+
+  min-width: 1080px;
+  max-width: 2000px;
+
+  @media screen and (max-width: 1080px) {
+    width: 100%;
+    margin: initial;
+    min-width: initial;
+  }
+}

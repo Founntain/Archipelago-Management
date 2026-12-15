@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AP.Backend/AP.Backend.csproj" />
+  <Project Path="AP.Backend.Database/AP.Backend.Database.csproj" />
+</Solution>

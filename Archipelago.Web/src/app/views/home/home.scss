@@ -1,0 +1,322 @@
+@use '../../../styling/base' as *;
+@use '../../../styling/colors' as *;
+
+hr{
+  width: 100%;
+
+  color: $text-color;
+}
+
+.container{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+
+  padding: 1rem;
+
+  .top-container{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+  }
+}
+
+.user-container{
+  background: $wom-container-gradient;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+
+  .user{
+    @extend .normal-text;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 1rem;
+    border-radius: 10px;
+
+    img{
+      border-radius: 50%;
+
+      max-width: 128px;
+
+      border: 2px solid $expert-text-color;
+      box-shadow: 0 0 10px rgb($expert-text-color, 0.75);
+    }
+
+    .user-greeting{
+      @extend .header-text;
+
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .supporter{
+      @extend .bold-text;
+
+      font-size: 1rem;
+
+      color: $expert-text-color;
+      text-shadow: 0 0 10px rgb($expert-text-color, 0.75);
+    }
+
+    .no-supporter{
+      @extend .bold-text;
+
+      font-size: 1rem;
+
+      color: $reverse-accent-color;
+      text-shadow: 0 0 10px rgb($reverse-accent-color, 0.75);
+    }
+  }
+
+  .sign-status{
+    @extend .header-text;
+
+    font-size: 4rem;
+
+    transform: skewY(-5deg);
+    letter-spacing: 1rem;
+
+    transition: all 0.2s ease-in-out;
+
+    color: $expert-accent-color;
+    text-shadow: 0 0 30px rgb($expert-accent-color, 1);
+
+    &.not{
+      color: $reverse-accent-color;
+      text-shadow: 0 0 30px rgb($reverse-accent-color, 1);
+    }
+
+    &:hover{
+      letter-spacing: 1.5rem;
+    }
+  }
+
+  .logout{
+    @extend .header-text;
+
+    position: absolute;
+    cursor: pointer;
+    top: 12px;
+    right: 12px;
+
+    display: block;
+    padding: 20px 20px;
+
+    color: $text-color;
+    background: $reverse-container-gradient;
+    border: none;
+    border-radius: 5px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 01);
+
+    transition: all 0.2s ease-in-out;
+
+    &:hover{
+      filter: brightness(1.1);
+    }
+
+    &:focus{
+      filter: brightness(1.3);
+      transform: translateY(5px);
+    }
+  }
+}
+
+.sign-in-btn{
+  @extend .header-text;
+
+  align-self: center;
+
+  cursor: pointer;
+  color: $text-color;
+
+  font-size: 2rem;
+  border-radius: 2px;
+
+  border: none;
+  padding: 12px 32px;
+
+  background: $colorful-accent-gradient;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 01);
+
+  transition: all 0.2s ease-in-out;
+
+  &:hover{
+    filter: brightness(1.1);
+  }
+
+  &:focus{
+    filter: brightness(1.3);
+    transform: translateY(5px);
+  }
+}
+
+.archipelago-container{
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  justify-content: space-evenly;
+
+  gap: 12px;
+
+  .info-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 12px;
+    padding: 1rem;
+
+    background: $base-container-gradient;
+
+    .interest-check{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+
+      padding: 12px;
+
+      font-size: 1rem;
+
+      .big{
+        font-size: 1.5rem;
+      }
+
+      .sign-up-btn{
+        @extend .header-text;
+
+        cursor: pointer;
+
+        width: 50%;
+        display: block;
+        padding: 20px 20px;
+
+        color: $text-color;
+        background: $reverse-container-gradient;
+        border: none;
+        border-radius: 5px;
+
+        &.not{
+          background: $wom-container-gradient;
+        }
+
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 01);
+
+        transition: all 0.2s ease-in-out;
+
+        &:hover{
+          filter: brightness(1.1);
+        }
+
+        &:focus{
+          filter: brightness(1.3);
+          transform: translateY(5px);
+        }
+      }
+    }
+
+    .ap-info-container{
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+
+      img{
+        max-width: 96px;
+      }
+
+      .ap-info{
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        .title{
+          @extend .header-text;
+
+          font-size: 2rem;
+        }
+
+        .description{
+          @extend .bold-text;
+
+          font-size: 1rem;
+        }
+
+        .password{
+          font-size: 1.25rem;
+        }
+
+        .pw{
+          display: inline-block;
+          padding: 0.5rem 1.5rem;
+
+          font-family: monospace;
+
+          background: $shadow-color;
+          color: $text-color;
+        }
+      }
+    }
+  }
+
+  .participants-container{
+    background: $base-container-gradient;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem;
+
+    .participants-count{
+      @extend .header-text;
+
+      font-size: 2.5rem;
+    }
+
+    .participants{
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 12px;
+
+      .user{
+        display: flex;
+        justify-items: center;
+        align-items: center;
+        gap: 12px;
+
+        padding-left: 12px;
+
+        img{
+          border-radius: 50%;
+
+          max-width: 128px;
+
+          border: 2px solid $expert-text-color;
+          box-shadow: 0 0 10px rgb($expert-text-color, 0.75);
+        }
+
+        span{
+          @extend .header-text;
+
+          font-size: 2rem;
+
+          align-self: center;
+        }
+      }
+    }
+  }
+}

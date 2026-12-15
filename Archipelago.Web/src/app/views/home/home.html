@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="top-container">
+    @if (user$ | async; as user) {
+      <div class="user-container">
+        <div class="user">
+          <img src="https://cdn.discordapp.com/avatars/{{user.discordId}}/{{user.avatarHash}}.png?size=1024" />
+          <span class="user-greeting">Welcome, {{user.username.toUpperCase()}}</span>
+          @if (user.isSupporter) {
+            <span class="supporter">You are supporting TETR.IO</span>
+          }@else{
+            <span class="no-supporter">You are supporting NOT TETR.IO</span>
+          }
+        </div>
+        <div class="sign-status" [class]="[isSignedUp() ? '' : 'not']">
+          @if(isSignedUp()){
+            SIGNED UP
+          } @else {
+            NOT SIGNED UP
+          }
+        </div>
+
+        <button class="logout" (click)="logout()">Log out</button>
+      </div>
+    }@else{
+     <button class="sign-in-btn" (click)="loginClick()">Sign in with Discord</button>
+    }
+  </div>
+
+  <div class="archipelago-container">
+    <div class="info-container">
+      @if(!currentArchipelago.value()?.isStarted){
+        <div class="interest-check">
+          @if (user$ | async; as user) {
+            <span class="big">There is currently an interest check running for this Archipelago.</span>
+            <span>You need to be a TETR.IO Supporter to Sign Up and to participate.</span>
+            <span>So make sure you have enough duration left, when the AP starts</span>
+            <button class="sign-up-btn" [class]="[isSignedUp() ? '' : 'not']" (click)="toggleSignStatus()">{{ isSignedUp() ? 'Revoke Sign Up' : 'Sign Up' }}</button>
+          }@else{
+            <span class="big">Please sign in to register for this Archipelago</span>
+          }
+        </div>
+      }
+      <div class="ap-info-container">
+        @let ap = currentArchipelago.value();
+
+        <img src="assets/ap-logo.png">
+        <div class="ap-info">
+          <span class="title">{{ap?.name}}</span>
+          <hr>
+          <span class="description">{{ap?.description}}</span>
+
+          @let password = archipelagoPassword.value();
+
+          @if(!currentArchipelago.value()?.isStarted){
+            <span class="interest-date">Interest check: {{ap?.interestCheckStart|date:'medium'}} - {{ap?.interestCheckEnd|date:'medium'}}</span>
+            <span class="start-date">Start Date: {{ap?.startDate|date:'medium'}}</span>
+          }@else if(currentArchipelago.value()?.isStarted && (password ?? '').length > 0){
+            <span>Archipelago is running</span>
+            <span class="password">Password: <span class="pw">{{password}}</span></span>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="participants-container">
+      <span class="participants-count">{{participants().length ?? 0}} Participants</span>
+      <div class="participants">
+      @for (participant of participants(); track $index){
+        <div class="user">
+          <img src="https://cdn.discordapp.com/avatars/{{participant.discordId}}/{{participant.avatarHash}}.png?size=1024" />
+          <span>{{participant.username.toUpperCase()}}</span>
+        </div>
+      }
+      </div>
+    </div>
+  </div>
+</div>
+

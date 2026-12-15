@@ -1,0 +1,85 @@
+import { Component, computed, inject } from '@angular/core';
+import { environment } from '../../../environemnts/environment';
+import { Session } from '../../network/session';
+import { map, Observable } from 'rxjs';
+import { UserData } from '../../network/data/UserData';
+import { AsyncPipe, DatePipe } from '@angular/common';
+import { Archipelago } from '../../network/archipelago';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { ArchipelagoData } from '../../network/data/ArchipelagoData';
+import { Auth } from '../../network/auth';
+
+@Component({
+  imports: [AsyncPipe, DatePipe],
+  selector: 'app-home',
+  styleUrl: './home.scss',
+  templateUrl: './home.html',
+})
+export class Home {
+  private readonly session = inject(Session);
+  private readonly auth = inject(Auth);
+  private readonly archipelago = inject(Archipelago);
+
+  protected user$: Observable<UserData | null>;
+
+  protected currentArchipelago = rxResource({
+    stream: () => this.archipelago.getArchipelago().pipe(map((res) => res as ArchipelagoData)),
+  });
+
+  protected archipelagoPassword = rxResource({
+    params: () => this.currentArchipelago.value()?.id,
+    stream: ({ params }) => {
+      if (!params) {
+        throw new Error('ArchipelagoId is required');
+      }
+
+      return this.archipelago.getArchipelagoPassword(params).pipe(map((res) => res as string));
+    },
+  });
+
+  protected participants = computed(() => {
+    return this.currentArchipelago.value()?.participants ?? [];
+  });
+
+  protected isSignedUp = computed(() => {
+    let username = this.session.snapshotUser?.username;
+
+    let participants = this.participants();
+    return participants.some((participant) => participant.username === username);
+  });
+
+  constructor() {
+    this.user$ = this.session.user$;
+  }
+
+  protected loginClick() {
+    const { protocol, hostname, port } = window.location;
+    const baseUrl = `${protocol}//${hostname}${port ? `:${port}` : ''}`;
+
+    let url = `https://discord.com/oauth2/authorize?client_id=1582413174076870748&response_type=code&redirect_uri=${encodeURIComponent(environment.apiUrl + '/auth/discord')}&scope=identify&state=${encodeURIComponent(baseUrl)}`;
+
+    window.location.assign(url);
+  }
+
+  protected toggleSignStatus() {
+    let archipelagoId = this.currentArchipelago.value()?.id;
+
+    console.log(archipelagoId);
+
+    if (!archipelagoId) return;
+
+    this.archipelago.toggleSignUpStatus(archipelagoId).subscribe({
+      complete: () => {
+        this.currentArchipelago.reload();
+      },
+    });
+  }
+
+  protected logout() {
+    this.auth.logout().subscribe({
+      complete: () => {
+        this.session.setUser(null);
+      },
+    });
+  }
+}
