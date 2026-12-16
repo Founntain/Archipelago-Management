@@ -9,6 +9,6 @@ public class UserConfiguration : BaseConfiguration<User>
     {
         base.Configure(builder);
 
-        builder.HasMany(x => x.Archipelagos).WithMany(x => x.Participants);
+        builder.HasMany(x => x.Participations).WithOne(x => x.User).HasForeignKey(x => x.UserID);
     }
 }

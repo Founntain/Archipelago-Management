@@ -9,6 +9,6 @@ public class ArchipelagoConfiguration : BaseConfiguration<Archipelago>
     {
         base.Configure(builder);
 
-        builder.HasMany(x => x.Participants).WithMany(x => x.Archipelagos);
+        builder.HasMany(x => x.Participants).WithOne(x => x.Archipelago).HasForeignKey(x => x.ArchipelagoID);
     }
 }

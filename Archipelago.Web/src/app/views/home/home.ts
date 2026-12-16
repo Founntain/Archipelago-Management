@@ -1,5 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
-import { environment } from '../../../environemnts/environment';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Session } from '../../network/session';
 import { map, Observable } from 'rxjs';
 import { UserData } from '../../network/data/UserData';
@@ -8,6 +7,7 @@ import { Archipelago } from '../../network/archipelago';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ArchipelagoData } from '../../network/data/ArchipelagoData';
 import { Auth } from '../../network/auth';
+import { environment } from '../../../environments/environment';
 
 @Component({
   imports: [AsyncPipe, DatePipe],
@@ -22,8 +22,15 @@ export class Home {
 
   protected user$: Observable<UserData | null>;
 
+  protected userGames = signal<string>('');
+  protected userWorlds = signal<string>('');
+
   protected currentArchipelago = rxResource({
     stream: () => this.archipelago.getArchipelago().pipe(map((res) => res as ArchipelagoData)),
+  });
+
+  private t = computed(() => {
+    console.log(this.userGames(), this.userWorlds());
   });
 
   protected archipelagoPassword = rxResource({
@@ -79,6 +86,20 @@ export class Home {
     this.auth.logout().subscribe({
       complete: () => {
         this.session.setUser(null);
+      },
+    });
+  }
+
+  protected submitChanges() {
+    let archipelagoId = this.currentArchipelago.value()?.id;
+    let games = this.userGames();
+    let worlds = this.userWorlds();
+
+    if (!archipelagoId || !games || !worlds) return;
+
+    this.archipelago.updateParticipantInfo(archipelagoId, games, worlds).subscribe({
+      complete: () => {
+        this.currentArchipelago.reload();
       },
     });
   }

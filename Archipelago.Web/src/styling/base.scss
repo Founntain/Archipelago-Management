@@ -1,3 +1,21 @@
+@mixin mobile {
+  @media screen and (max-width: 1000px) {
+    @content;
+  }
+}
+
+@mixin mini-mobile {
+  @media screen and (max-width: 600px) {
+    @content;
+  }
+}
+
+@mixin desktop-large {
+  @media screen and (min-width: 1500px) {
+    @content;
+  }
+}
+
 .normal-text{
   font-family: "Cabin", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-weight: 400;

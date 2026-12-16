@@ -13,5 +13,5 @@ public class Archipelago : BaseEntity
     public bool IsStarted { get; set; }
     public bool IsFinished { get; set; }
 
-    public virtual ISet<User> Participants { get; set; } = new HashSet<User>();
+    public virtual ISet<Participant> Participants { get; set; } = new HashSet<Participant>();
 }

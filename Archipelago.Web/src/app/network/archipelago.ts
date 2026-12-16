@@ -1,8 +1,8 @@
 import { inject, Service } from '@angular/core';
-import { environment } from '../../environemnts/environment';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ArchipelagoData } from './data/ArchipelagoData';
+import { environment } from '../../environments/environment';
 
 @Service()
 export class Archipelago {
@@ -17,16 +17,31 @@ export class Archipelago {
   }
 
   getArchipelagoPassword(archipelagoId: string): Observable<string> {
-    return this.http.post<string>(`${this.baseUrl}/${archipelagoId}/password`, {},
-    { withCredentials: true },);
+    return this.http.post<string>(
+      `${this.baseUrl}/${archipelagoId}/password`,
+      {},
+      { withCredentials: true },
+    );
   }
 
   toggleSignUpStatus(archipelagoId: string): Observable<string> {
-    console.log(`${this.baseUrl}/${archipelagoId}/signup`);
-
     return this.http.post<string>(
       `${this.baseUrl}/${archipelagoId}/signup`,
       {},
+      { withCredentials: true },
+    );
+  }
+
+  updateParticipantInfo(archipelagoId: string, games: string, worlds: string) {
+    console.log('REQUYEST');
+    console.log(archipelagoId, games, worlds);
+
+    return this.http.post<string>(
+      `${this.baseUrl}/${archipelagoId}/updateParticipant`,
+      {
+        games: games,
+        worlds: worlds,
+      },
       { withCredentials: true },
     );
   }

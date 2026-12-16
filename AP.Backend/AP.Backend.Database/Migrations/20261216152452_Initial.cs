@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace AP.Backend.Database.Migrations;
 
 /// <inheritdoc />
-public partial class _20261215201014_Initial : Migration
+public partial class _20261216152452_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -21,6 +21,7 @@ public partial class _20261215201014_Initial : Migration
                 InterestCheckStart = table.Column<DateTime>(type: "TEXT", nullable: false),
                 InterestCheckEnd = table.Column<DateTime>(type: "TEXT", nullable: false),
                 StartDate = table.Column<DateTime>(type: "TEXT", nullable: false),
+                Password = table.Column<string>(type: "TEXT", nullable: true),
                 IsStarted = table.Column<bool>(type: "INTEGER", nullable: false),
                 IsFinished = table.Column<bool>(type: "INTEGER", nullable: false)
             },
@@ -39,6 +40,7 @@ public partial class _20261215201014_Initial : Migration
                 IsTetrioSupporter = table.Column<bool>(type: "INTEGER", nullable: false),
                 SessionToken = table.Column<Guid>(type: "TEXT", nullable: true),
                 IsAdmin = table.Column<bool>(type: "INTEGER", nullable: false),
+                Games = table.Column<string>(type: "TEXT", nullable: false),
                 DiscordId = table.Column<string>(type: "TEXT", nullable: false),
                 AvatarHash = table.Column<string>(type: "TEXT", nullable: true),
                 AccessToken = table.Column<string>(type: "TEXT", nullable: true),
@@ -51,40 +53,48 @@ public partial class _20261215201014_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "ArchipelagoUser",
+            name: "Participants",
             columns: table => new
             {
-                ArchipelagosId = table.Column<Guid>(type: "TEXT", nullable: false),
-                ParticipantsId = table.Column<Guid>(type: "TEXT", nullable: false)
+                Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                Games = table.Column<string>(type: "TEXT", nullable: true),
+                ApWorlds = table.Column<string>(type: "TEXT", nullable: true),
+                UserID = table.Column<Guid>(type: "TEXT", nullable: false),
+                ArchipelagoID = table.Column<Guid>(type: "TEXT", nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_ArchipelagoUser", x => new { x.ArchipelagosId, x.ParticipantsId });
+                table.PrimaryKey("PK_Participants", x => x.Id);
                 table.ForeignKey(
-                    name: "FK_ArchipelagoUser_Archipelagoes_ArchipelagosId",
-                    column: x => x.ArchipelagosId,
+                    name: "FK_Participants_Archipelagoes_ArchipelagoID",
+                    column: x => x.ArchipelagoID,
                     principalTable: "Archipelagoes",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
                 table.ForeignKey(
-                    name: "FK_ArchipelagoUser_Users_ParticipantsId",
-                    column: x => x.ParticipantsId,
+                    name: "FK_Participants_Users_UserID",
+                    column: x => x.UserID,
                     principalTable: "Users",
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             });
 
         migrationBuilder.CreateIndex(
-            name: "IX_ArchipelagoUser_ParticipantsId",
-            table: "ArchipelagoUser",
-            column: "ParticipantsId");
+            name: "IX_Participants_ArchipelagoID",
+            table: "Participants",
+            column: "ArchipelagoID");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Participants_UserID",
+            table: "Participants",
+            column: "UserID");
     }
 
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.DropTable(
-            name: "ArchipelagoUser");
+            name: "Participants");
 
         migrationBuilder.DropTable(
             name: "Archipelagoes");

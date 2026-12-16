@@ -1,6 +1,8 @@
 ﻿using System.Formats.Asn1;
 using AP.Backend.Api.Tetrio;
 using AP.Backend.Database;
+using AP.Backend.Database.Entities;
+using AP.Backend.Requests;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -33,14 +35,22 @@ public class ArchipelagoController : BaseController
             Participants = x.Participants.Select(y => new
             {
                 y.Id,
-                y.Username,
-                y.DiscordId,
-                y.AvatarHash,
-                y.IsTetrioSupporter
+                y.User.Username,
+                y.User.DiscordId,
+                y.User.AvatarHash,
+                y.User.IsTetrioSupporter,
+                y.Games
             })
         }).FirstOrDefaultAsync();
 
         return Ok(ap);
+    }
+
+    [HttpPost]
+    [Route("{archipelagoId}/updateParticipant")]
+    public async Task<ActionResult> UpdateParticipant(Guid archipelagoId, [FromBody] ParticipantUpdateRequest request)
+    {
+        return Ok();
     }
 
     [HttpPost]
@@ -77,23 +87,43 @@ public class ArchipelagoController : BaseController
         // Only accept new participants, if interest check is active. If not, give ability to leave
         if (archipelago.InterestCheckStart <= date && archipelago.InterestCheckEnd >= date || archipelago.Participants.Any(x => x.Id == user.Id))
         {
-            if (!user.IsTetrioSupporter)
+            var participant = archipelago.Participants.FirstOrDefault(x => x.UserID == user.Id);
+
+            if (participant != null)
             {
-                archipelago.Participants.Remove(user);
+                if (!user.IsTetrioSupporter)
+                {
+                    archipelago.Participants.Remove(participant);
+                    await _context.SaveChangesAsync();
+
+                    return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
+
+                }
+
+                _context.Participants.Remove(participant);
                 await _context.SaveChangesAsync();
 
-                return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
+                return Ok("Your interest has been removed");
             }
-
-            if (archipelago.Participants.Any(x => x.Id == user.Id))
-                archipelago.Participants.Remove(user);
             else
-                archipelago.Participants.Add(user);
+            {
+                participant = new Participant()
+                {
+                    UserID = user.Id,
+                    ArchipelagoID = archipelagoId,
+                };
 
-            await _context.SaveChangesAsync();
+                if (!user.IsTetrioSupporter)
+                {
+                    return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
+                }
 
-            return Ok("You status has been successfully updated");
+                await _context.Participants.AddAsync(participant);
 
+                await _context.SaveChangesAsync();
+
+                return Ok("Your interest has been noted");
+            }
         }
 
         return BadRequest("The Archipelago is not currently accepting new participants, as interest check has ended");
@@ -128,14 +158,19 @@ public class ArchipelagoController : BaseController
 
         var archipelago = await _context.Archipelagoes.Include(x => x.Participants).FirstOrDefaultAsync(x => x.Id.Equals(archipelagoId) && x.IsStarted);
 
-        if (archipelago == null) return NotFound($"Archipelago with ID {archipelagoId} not found");
+        if (archipelago == null) return Ok($"Archipelago with ID {archipelagoId} not or not started yet");
 
         if (!user.IsTetrioSupporter)
         {
-            archipelago.Participants.Remove(user);
-            await _context.SaveChangesAsync();
+            var participant = archipelago.Participants.FirstOrDefault(x => x.UserID == user.Id);
 
-            return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
+            if (participant != null)
+            {
+                archipelago.Participants.Remove(participant);
+                await _context.SaveChangesAsync();
+
+                return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
+            }
         }
 
         if (archipelago.Participants.Any(x => x.Id == user.Id))

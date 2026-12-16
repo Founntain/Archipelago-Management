@@ -15,7 +15,7 @@ partial class ArchipelagoContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215211338_Initial2";
+    public override string LastMigrationId => "20261216152452_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -62,6 +62,33 @@ partial class ArchipelagoContextModelSnapshot : ModelSnapshot
                 b.ToTable("Archipelagoes");
             });
 
+        modelBuilder.Entity("AP.Backend.Database.Entities.Participant", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ApWorlds")
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid>("ArchipelagoID")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Games")
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid>("UserID")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ArchipelagoID");
+
+                b.HasIndex("UserID");
+
+                b.ToTable("Participants");
+            });
+
         modelBuilder.Entity("AP.Backend.Database.Entities.User", b =>
             {
                 b.Property<Guid>("Id")
@@ -79,6 +106,10 @@ partial class ArchipelagoContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<DateTimeOffset?>("ExpiresAt")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Games")
+                    .IsRequired()
                     .HasColumnType("TEXT");
 
                 b.Property<bool>("IsAdmin")
@@ -106,34 +137,33 @@ partial class ArchipelagoContextModelSnapshot : ModelSnapshot
                 b.ToTable("Users");
             });
 
-        modelBuilder.Entity("ArchipelagoUser", b =>
+        modelBuilder.Entity("AP.Backend.Database.Entities.Participant", b =>
             {
-                b.Property<Guid>("ArchipelagosId")
-                    .HasColumnType("TEXT");
+                b.HasOne("AP.Backend.Database.Entities.Archipelago", "Archipelago")
+                    .WithMany("Participants")
+                    .HasForeignKey("ArchipelagoID")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                b.Property<Guid>("ParticipantsId")
-                    .HasColumnType("TEXT");
+                b.HasOne("AP.Backend.Database.Entities.User", "User")
+                    .WithMany("Participations")
+                    .HasForeignKey("UserID")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
 
-                b.HasKey("ArchipelagosId", "ParticipantsId");
+                b.Navigation("Archipelago");
 
-                b.HasIndex("ParticipantsId");
-
-                b.ToTable("ArchipelagoUser");
+                b.Navigation("User");
             });
 
-        modelBuilder.Entity("ArchipelagoUser", b =>
+        modelBuilder.Entity("AP.Backend.Database.Entities.Archipelago", b =>
             {
-                b.HasOne("AP.Backend.Database.Entities.Archipelago", null)
-                    .WithMany()
-                    .HasForeignKey("ArchipelagosId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                b.Navigation("Participants");
+            });
 
-                b.HasOne("AP.Backend.Database.Entities.User", null)
-                    .WithMany()
-                    .HasForeignKey("ParticipantsId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+        modelBuilder.Entity("AP.Backend.Database.Entities.User", b =>
+            {
+                b.Navigation("Participations");
             });
 #pragma warning restore 612, 618
     }

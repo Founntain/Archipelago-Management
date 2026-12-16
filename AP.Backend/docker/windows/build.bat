@@ -1,0 +1,1 @@
+docker build -t founntain/ap.backend:latest ../../.

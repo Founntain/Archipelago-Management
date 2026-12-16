@@ -1,8 +1,8 @@
 import { inject, Service } from '@angular/core';
-import { environment } from '../../environemnts/environment';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { UserData } from './data/UserData';
+import { environment } from '../../environments/environment';
 
 @Service()
 export class Auth {

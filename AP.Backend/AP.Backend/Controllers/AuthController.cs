@@ -26,7 +26,7 @@ public class AuthController : BaseController
         {
             _discordClientSecret = System.IO.File.ReadAllText("/run/secrets/AP_DISCORD_CLIENT_SECRET");
 
-            Console.WriteLine("loaded discord-client-secrets from secrets");
+            Console.WriteLine($"loaded discord-client-secrets from secrets");
 
             return;
         }
@@ -64,7 +64,7 @@ public class AuthController : BaseController
             {
                 { "client_id", "1582413174076870748" },
                 { "client_secret", _discordClientSecret },
-                { "grant_type", "authorization_code" },
+                { "grant_type", "authorization_code"  },
                 { "code", code },
                 #if DEBUG
                 { "redirect_uri", "https://localhost:7181/auth/discord" }

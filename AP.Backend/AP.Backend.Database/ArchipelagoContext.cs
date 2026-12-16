@@ -8,6 +8,7 @@ public class ArchipelagoContext : DbContext
 {
     public DbSet<User> Users { get; set; }
     public DbSet<Archipelago> Archipelagoes { get; set; }
+    public DbSet<Participant> Participants { get; set; }
 
     public ArchipelagoContext()
     {
@@ -30,5 +31,6 @@ public class ArchipelagoContext : DbContext
     {
         builder.ApplyConfiguration(new UserConfiguration());
         builder.ApplyConfiguration(new ArchipelagoConfiguration());
+        builder.ApplyConfiguration(new ParticipantConfiguration());
     }
 }
