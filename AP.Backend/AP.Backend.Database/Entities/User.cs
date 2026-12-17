@@ -4,6 +4,7 @@ public class User : BaseEntity
 {
     public string Username { get; set; }
     public string TetrioId {get; set; }
+    public string TetrioRole { get; set; }
 
     public bool IsTetrioSupporter { get; set; }
 
@@ -19,4 +20,6 @@ public class User : BaseEntity
     public DateTimeOffset? ExpiresAt { get; set; }
 
     public virtual ISet<Participant> Participations { get; set; } = new HashSet<Participant>();
+
+    public bool IsTetrioStaff() => TetrioRole == "halfmod" || TetrioRole == "mod" || TetrioRole == "admin" || TetrioRole == "sysop";
 }

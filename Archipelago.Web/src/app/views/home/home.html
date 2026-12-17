@@ -5,10 +5,13 @@
         <div class="user">
           <img src="https://cdn.discordapp.com/avatars/{{user.discordId}}/{{user.avatarHash}}.png?size=1024" />
           <span class="user-greeting">Welcome, {{user.username.toUpperCase()}}</span>
-          @if (user.isSupporter) {
+          @if (user.isSupporter && false) {
             <span class="supporter">You are supporting TETR.IO</span>
-          }@else{
-            <span class="no-supporter">You are supporting NOT TETR.IO</span>
+          }@else if (user.isTetrioStaff || true) {
+            <span class="staff">You are a TETR.IO Staff member and therefor you have unlimited soup (lucky you)</span>
+          }
+          @else{
+            <span class="no-supporter">You are NOT supporting TETR.IO</span>
           }
         </div>
         <div class="sign-status" [class]="[isSignedUp() ? '' : 'not']">

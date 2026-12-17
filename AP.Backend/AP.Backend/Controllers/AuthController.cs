@@ -113,6 +113,7 @@ public class AuthController : BaseController
                 dbUser = new User()
                 {
                     TetrioId = detailedTetrioUser.Id,
+                    TetrioRole = detailedTetrioUser.Role,
                     Username = detailedTetrioUser.Username,
 
                     IsTetrioSupporter = detailedTetrioUser.Supporter,

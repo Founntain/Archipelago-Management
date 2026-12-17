@@ -3,4 +3,5 @@ export interface UserData {
   discordId: string;
   avatarHash: string;
   isSupporter: boolean;
+  isTetrioStaff: boolean;
 }

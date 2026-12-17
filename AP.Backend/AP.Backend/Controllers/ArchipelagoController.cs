@@ -39,6 +39,7 @@ public class ArchipelagoController : BaseController
                 y.User.DiscordId,
                 y.User.AvatarHash,
                 y.User.IsTetrioSupporter,
+                IsTetrioStaff = y.User.IsTetrioStaff(),
                 y.Games
             })
         }).FirstOrDefaultAsync();
@@ -84,6 +85,8 @@ public class ArchipelagoController : BaseController
 
         if (archipelago == null) return NotFound($"Archipelago with ID {archipelagoId} not found");
 
+        var isSupporterOrStaff = user.IsTetrioSupporter || user.IsTetrioStaff();
+
         // Only accept new participants, if interest check is active. If not, give ability to leave
         if (archipelago.InterestCheckStart <= date && archipelago.InterestCheckEnd >= date || archipelago.Participants.Any(x => x.Id == user.Id))
         {
@@ -91,7 +94,7 @@ public class ArchipelagoController : BaseController
 
             if (participant != null)
             {
-                if (!user.IsTetrioSupporter)
+                if (!isSupporterOrStaff)
                 {
                     archipelago.Participants.Remove(participant);
                     await _context.SaveChangesAsync();
@@ -133,8 +136,6 @@ public class ArchipelagoController : BaseController
     [Route("{archipelagoId}/password")]
     public async Task<ActionResult> GetArchipelagoPassword(Guid archipelagoId)
     {
-        var date = DateTime.UtcNow;
-
         var authResult = await CheckIfAuthorized(_context);
 
         if (!authResult.IsAuthorized)
@@ -158,9 +159,11 @@ public class ArchipelagoController : BaseController
 
         var archipelago = await _context.Archipelagoes.Include(x => x.Participants).FirstOrDefaultAsync(x => x.Id.Equals(archipelagoId) && x.IsStarted);
 
-        if (archipelago == null) return Ok($"Archipelago with ID {archipelagoId} not or not started yet");
+        if (archipelago == null) return Ok($"Archipelago with ID {archipelagoId} does not exist or is not started yet");
 
-        if (!user.IsTetrioSupporter)
+        var isSupporterOrStaff = user.IsTetrioSupporter || user.IsTetrioStaff();
+
+        if (!isSupporterOrStaff)
         {
             var participant = archipelago.Participants.FirstOrDefault(x => x.UserID == user.Id);
 

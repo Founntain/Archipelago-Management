@@ -80,6 +80,19 @@ hr{
       text-shadow: 0 0 10px rgb($expert-text-color, 0.75);
     }
 
+    .staff{
+      @extend .bold-text;
+
+      font-size: 1rem;
+
+      @include mobile{
+        font-size: 0.75rem;
+      }
+
+      color: #01ebb6;
+      text-shadow: 0 0 10px rgb(#01ebb6, 0.75);
+    }
+
     .no-supporter{
       @extend .bold-text;
 

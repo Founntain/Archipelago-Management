@@ -15,7 +15,7 @@ partial class ArchipelagoContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261216152452_Initial";
+    public override string LastMigrationId => "20261217082623_StaffProperty";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -125,6 +125,10 @@ partial class ArchipelagoContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<string>("TetrioId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("TetrioRole")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
