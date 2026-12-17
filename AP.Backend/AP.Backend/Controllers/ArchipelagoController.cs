@@ -100,7 +100,6 @@ public class ArchipelagoController : BaseController
                     await _context.SaveChangesAsync();
 
                     return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
-
                 }
 
                 _context.Participants.Remove(participant);

@@ -134,7 +134,9 @@ public class AuthController : BaseController
                 if(tetrioUser.Username != dbUser.Username)
                     dbUser.Username = detailedTetrioUser.Username;
 
+
                 dbUser.IsTetrioSupporter = detailedTetrioUser.Supporter;
+                dbUser.TetrioRole = detailedTetrioUser.Role;
 
                 if (dbUser.DiscordId != discordUser.Id)
                     dbUser.DiscordId = discordUser.Id;
@@ -216,19 +218,24 @@ public class AuthController : BaseController
 
         if(userInfo == default) return NotFound("Userinfo could not be fetched from TETR.IO API");
 
+        // user.TetrioRole = userInfo.Role;
+        // user.IsTetrioSupporter = userInfo.Supporter;
+
         if(userInfo.Username != user.Username)
         {
             user.Username = userInfo.Username;
 
-            await _context.SaveChangesAsync();
         }
+
+        await _context.SaveChangesAsync();
 
         return Ok(new UserInfo
         {
             Username = user.Username,
             DiscordId = user.DiscordId,
             AvatarHash = user.AvatarHash,
-            IsSupporter = user.IsTetrioSupporter
+            IsSupporter = user.IsTetrioSupporter,
+            IsTetrioStaff = user.IsTetrioStaff()
         });
     }
 

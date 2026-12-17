@@ -21,5 +21,5 @@ public class User : BaseEntity
 
     public virtual ISet<Participant> Participations { get; set; } = new HashSet<Participant>();
 
-    public bool IsTetrioStaff() => TetrioRole == "halfmod" || TetrioRole == "mod" || TetrioRole == "admin" || TetrioRole == "sysop";
+    public bool IsTetrioStaff() => TetrioRole is "halfmod" or "mod" or "admin" or "sysop";
 }
