@@ -99,7 +99,7 @@ public class ArchipelagoController : BaseController
                     archipelago.Participants.Remove(participant);
                     await _context.SaveChangesAsync();
 
-                    return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
+                    return StatusCode(StatusCodes.Status403Forbidden, "You were removed from the Archipelago, because your Supporter status has expired");
                 }
 
                 _context.Participants.Remove(participant);
@@ -109,16 +109,16 @@ public class ArchipelagoController : BaseController
             }
             else
             {
+                if (!isSupporterOrStaff)
+                {
+                    return StatusCode(StatusCodes.Status403Forbidden, "You don't have TETR.IO Supporter which is required for this Archipelago");
+                }
+
                 participant = new Participant()
                 {
                     UserID = user.Id,
                     ArchipelagoID = archipelagoId,
                 };
-
-                if (!user.IsTetrioSupporter)
-                {
-                    return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
-                }
 
                 await _context.Participants.AddAsync(participant);
 
@@ -171,11 +171,11 @@ public class ArchipelagoController : BaseController
                 archipelago.Participants.Remove(participant);
                 await _context.SaveChangesAsync();
 
-                return Forbid("You were removed from the Archipelago, because your Supporter status has expired");
+                return StatusCode(StatusCodes.Status403Forbidden, "You were removed from the Archipelago, because your Supporter status has expired");
             }
         }
 
-        if (archipelago.Participants.Any(x => x.Id == user.Id))
+        if (archipelago.Participants.Any(x => x.UserID == user.Id))
         {
             return Ok(archipelago.Password);
         }

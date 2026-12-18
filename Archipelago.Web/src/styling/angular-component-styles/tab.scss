@@ -1,0 +1,27 @@
+﻿@use '@angular/material' as mat;
+@use "../colors" as *;
+
+.mat-mdc-tab-label-container{
+  border-bottom: 1px solid rgba($accent-color, 0.5) !important;
+}
+
+@include mat.tabs-overrides((
+  foreground-color: $text-color,
+  active-label-text-color: $colorful-accent-gradientColor2,
+  active-hover-label-text-color: $colorful-accent-gradientColor1,
+  active-focus-label-text-color: $colorful-accent-gradientColor2,
+  inactive-label-text-color: $text-color,
+  inactive-hover-label-text-color: $text-color,
+  inactive-focus-label-text-color: $text-color,
+
+  active-indicator-color: $colorful-accent-gradientColor2,
+  active-focus-indicator-color: $colorful-accent-gradientColor2,
+  active-hover-indicator-color: $colorful-accent-gradientColor1,
+
+  pagination-icon-color: $text-color,
+
+  label-text-font: 'Cabin',
+  label-text-weight: '800',
+
+  label-text-size: 1.5rem,
+));

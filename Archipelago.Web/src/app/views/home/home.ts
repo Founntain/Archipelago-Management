@@ -8,9 +8,10 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { ArchipelagoData } from '../../network/data/ArchipelagoData';
 import { Auth } from '../../network/auth';
 import { environment } from '../../../environments/environment';
+import { MatExpansionPanel, MatExpansionPanelHeader } from '@angular/material/expansion';
 
 @Component({
-  imports: [AsyncPipe, DatePipe],
+  imports: [AsyncPipe, DatePipe, MatExpansionPanel, MatExpansionPanelHeader],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
