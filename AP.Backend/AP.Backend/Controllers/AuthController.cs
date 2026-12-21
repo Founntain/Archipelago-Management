@@ -218,8 +218,8 @@ public class AuthController : BaseController
 
         if(userInfo == default) return NotFound("Userinfo could not be fetched from TETR.IO API");
 
-        // user.TetrioRole = userInfo.Role;
-        // user.IsTetrioSupporter = userInfo.Supporter;
+        user.TetrioRole = userInfo.Role;
+        user.IsTetrioSupporter = userInfo.Supporter;
 
         if(userInfo.Username != user.Username)
         {
