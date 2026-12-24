@@ -59,6 +59,7 @@
           @if(!currentArchipelago.value()?.isStarted){
             <span class="interest-date">Interest check: {{ap?.interestCheckStart|date:'medium'}} - {{ap?.interestCheckEnd|date:'medium'}}</span>
             <span class="start-date">Start Date: {{ap?.startDate|date:'medium'}}</span>
+            <span class="note">date and times are in your local timezone</span>
 
             @if (user$ | async; as user) {
               <button class="sign-up-btn" [class]="[isSignedUp() ? '' : 'not']" (click)="toggleSignStatus()">{{ isSignedUp() ? 'Revoke Sign Up' : 'Sign Up' }}</button>

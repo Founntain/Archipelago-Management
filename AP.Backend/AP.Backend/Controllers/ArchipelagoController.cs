@@ -27,9 +27,9 @@ public class ArchipelagoController : BaseController
             x.Id,
             x.Name,
             x.Description,
-            x.InterestCheckStart,
-            x.InterestCheckEnd,
-            x.StartDate,
+            InterestCheckStart = new DateTimeOffset(x.InterestCheckStart, TimeSpan.Zero),
+            InterestCheckEnd = new DateTimeOffset(x.InterestCheckEnd, TimeSpan.Zero),
+            StartDate = new DateTimeOffset(x.StartDate, TimeSpan.Zero),
             x.IsStarted,
             x.IsFinished,
             Participants = x.Participants.Select(y => new

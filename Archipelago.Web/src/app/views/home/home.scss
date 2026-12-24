@@ -278,6 +278,27 @@ hr{
           font-size: 2rem;
         }
 
+        .interest-date{
+          @extend .bold-text;
+
+          font-size: 1.1rem;
+        }
+
+        .start-date{
+          @extend .header-text;
+
+          font-size: 1.5rem;
+        }
+
+        .note{
+          @extend .bold-text;
+
+          font-size: .75rem;
+
+          color: rgba($text-color, 0.4);
+          font-style: italic;
+        }
+
         .description{
           @extend .bold-text;
 
