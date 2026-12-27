@@ -25,6 +25,17 @@
 
         <button class="logout" (click)="logout()">Log out</button>
       </div>
+      @if(user.isAdmin){
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            Admin Actions
+          </mat-expansion-panel-header>
+          <div class="admin-container">
+            <button class="admin-btn" (click)="updateSupporterStatus()">Update Supporter Status</button>
+          </div>
+        </mat-expansion-panel>
+
+      }
     }@else{
      <button class="sign-in-btn" (click)="loginClick()">Sign in with Discord</button>
     }
@@ -41,7 +52,7 @@
             <span>You can still revoke your sign-up even when the interest check is ended.</span>
             <span>Keep in mind, that you can't sign up again tho. If so, ask Founntain in the thread directly.</span>
           }@else{
-            <span class="big">Please sign in to register for this Archipelago</span>
+            <span class="big">Please sign in to register for this Archipelago.</span>
           }
         </div>
       }
@@ -57,8 +68,8 @@
           @let password = archipelagoPassword.value();
 
           @if(!currentArchipelago.value()?.isStarted){
-            <span class="interest-date">Interest check: {{ap?.interestCheckStart|date:'medium'}} - {{ap?.interestCheckEnd|date:'medium'}}</span>
-            <span class="start-date">Start Date: {{ap?.startDate|date:'medium'}}</span>
+            <span class="interest-date">Interest check: <span>{{ap?.interestCheckStart|date:'medium'}}</span> - <span>{{ap?.interestCheckEnd|date:'medium'}}</span></span>
+            <span class="start-date">Start Date: <span>{{ap?.startDate|date:'medium'}}</span></span>
             <span class="note">date and times are in your local timezone</span>
 
             @if (user$ | async; as user) {
@@ -123,7 +134,16 @@
       @for (participant of participants(); track $index){
         <div class="user">
           <img src="https://cdn.discordapp.com/avatars/{{participant.discordId}}/{{participant.avatarHash}}.png?size=1024" />
-          <span>{{participant.username.toUpperCase()}}</span>
+          <div class="user-info">
+            <span class="name">{{participant.username.toUpperCase()}}</span>
+            @if (participant.isTetrioSupporter) {
+              <span class="supporter-status">Is Supporter</span>
+            } @else if (participant.isStaffMember){
+              <span class="supporter-status staff">Is TETR.IO Staff</span>
+            }@else{
+              <span class="supporter-status not">Is not Supporter</span>
+            }
+          </div>
         </div>
       }
       </div>

@@ -45,4 +45,10 @@ export class Archipelago {
       { withCredentials: true },
     );
   }
+
+  updateAllSupporterStatus() {
+    return this.http.post<string>(
+      `${this.baseUrl}/updateAllSupporterStatus`, {}, { withCredentials: true },
+    );
+  }
 }

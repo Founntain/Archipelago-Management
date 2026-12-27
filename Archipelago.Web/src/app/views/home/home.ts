@@ -117,4 +117,12 @@ export class Home {
       },
     });
   }
+
+  protected updateSupporterStatus() {
+    this.archipelago.updateAllSupporterStatus().subscribe({
+      complete: () => {
+        this.currentArchipelago.reload();
+      },
+    });
+  }
 }

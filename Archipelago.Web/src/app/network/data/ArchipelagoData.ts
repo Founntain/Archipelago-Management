@@ -16,4 +16,5 @@ export interface Participant {
   discordId: string;
   avatarHash: string;
   isTetrioSupporter: boolean;
+  isStaffMember: boolean;
 }

@@ -184,4 +184,47 @@ public class ArchipelagoController : BaseController
             return Unauthorized();
         }
     }
+
+    [HttpPost]
+    [Route("updateAllSupporterStatus")]
+    public async Task<ActionResult> UpdateAllSupporterStatus()
+    {
+        var authResult = await CheckIfAuthorized(_context);
+
+        if (!authResult.IsAuthorized)
+        {
+            ResetCookies();
+
+            return StatusCode(authResult.StatusCode, $"{authResult.StatusCode} - Unauthorized. Reason: {authResult.ResponseText}");
+        }
+
+        var user = authResult.User;
+
+        if (user == null) return NotFound("User not found. Are you logged in?");
+        if(!user.IsAdmin) return StatusCode(StatusCodes.Status403Forbidden, "You are not authorized to perform this action");
+
+        var usersToUpdate = await _context.Users.AsNoTracking().ToListAsync();
+
+        foreach (var u in usersToUpdate)
+        {
+            Console.WriteLine($"Updating user {u.Id} - {u.Username}");
+
+            var userInContext = await _context.Users.FirstOrDefaultAsync(x => x.Id == u.Id);
+
+            if(userInContext == null) continue;
+
+            var tetrioResult = await _tetrioApi.GetUserInformation(userInContext.Username);
+
+            if(tetrioResult == null) continue;
+
+            userInContext.TetrioRole = tetrioResult.Role;
+            userInContext.IsTetrioSupporter = tetrioResult.Supporter;
+
+            Console.WriteLine($"\tUpdated successful");
+        }
+
+        var x = await _context.SaveChangesAsync();
+
+        return Ok($"Supporter status updated for {x} users");
+    }
 }

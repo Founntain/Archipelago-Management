@@ -235,7 +235,8 @@ public class AuthController : BaseController
             DiscordId = user.DiscordId,
             AvatarHash = user.AvatarHash,
             IsSupporter = user.IsTetrioSupporter,
-            IsTetrioStaff = user.IsTetrioStaff()
+            IsTetrioStaff = user.IsTetrioStaff(),
+            IsAdmin = user.IsAdmin
         });
     }
 

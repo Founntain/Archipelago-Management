@@ -62,6 +62,8 @@ hr{
       font-size: 2rem;
       font-weight: bold;
 
+      text-transform: uppercase;
+
       @include mobile{
         font-size: 1.25rem;
       }
@@ -108,7 +110,7 @@ hr{
   }
 
   .sign-status{
-    @extend .header-text;
+    @extend .bold-text;
 
     font-size: 4rem;
 
@@ -134,8 +136,6 @@ hr{
 
       transform: none;
     }
-
-
   }
 
   .logout{
@@ -145,6 +145,8 @@ hr{
     cursor: pointer;
     top: 12px;
     right: 12px;
+
+    text-transform: uppercase;
 
     display: block;
     padding: 20px 20px;
@@ -166,11 +168,52 @@ hr{
       filter: brightness(1.3);
       transform: translateY(5px);
     }
+
+    font-size: 1.5rem;
+
+    @include mobile{
+      font-size: 1rem;
+    }
+
+  }
+}
+
+.admin-btn{
+  @extend .header-text;
+
+  text-transform: uppercase;
+
+  align-self: center;
+
+  cursor: pointer;
+  color: $text-color;
+
+  font-size: 1.5rem;
+  border-radius: 2px;
+
+  border: none;
+  padding: 12px 32px;
+
+  background: $reverse-container-gradient;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 01);
+
+  transition: all 0.2s ease-in-out;
+
+  &:hover{
+    filter: brightness(1.25);
+  }
+
+  &:focus{
+    filter: brightness(1.5);
+    transform: translateY(5px);
   }
 }
 
 .sign-in-btn{
   @extend .header-text;
+
+  text-transform: uppercase;
 
   align-self: center;
 
@@ -228,6 +271,8 @@ hr{
     }
 
     .interest-check{
+      @extend .normal-text;
+
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -240,6 +285,8 @@ hr{
 
 
       .big{
+        @extend .bold-text;
+
         font-size: 1.5rem;
 
         @include mobile{
@@ -273,25 +320,33 @@ hr{
         gap: 12px;
 
         .title{
-          @extend .header-text;
+          @extend .bold-text;
 
           font-size: 2rem;
         }
 
         .interest-date{
-          @extend .bold-text;
+          @extend .normal-text;
 
           font-size: 1.1rem;
+
+          span{
+            @extend .normal-text-bold;
+          }
         }
 
         .start-date{
-          @extend .header-text;
+          @extend .normal-text;
 
           font-size: 1.5rem;
+
+          span{
+            @extend .normal-text-bold;
+          }
         }
 
         .note{
-          @extend .bold-text;
+          @extend .normal-text-bold;
 
           font-size: .75rem;
 
@@ -300,7 +355,7 @@ hr{
         }
 
         .description{
-          @extend .bold-text;
+          @extend .normal-text;
 
           font-size: 1rem;
         }
@@ -321,6 +376,8 @@ hr{
 
         .sign-up-btn{
           @extend .header-text;
+
+          text-transform: uppercase;
 
           cursor: pointer;
 
@@ -348,6 +405,12 @@ hr{
           &:focus{
             filter: brightness(1.3);
             transform: translateY(5px);
+          }
+
+          font-size: 2rem;
+
+          @include mobile{
+            font-size: 1.5rem;
           }
         }
       }
@@ -424,6 +487,8 @@ hr{
     gap: 48px;
     padding: 1rem;
 
+    text-transform: uppercase;
+
     .participants-count{
       @extend .header-text;
 
@@ -438,7 +503,7 @@ hr{
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
-      justify-content: space-evenly;
+      justify-content: space-between;
       gap: 12px;
 
       @include mobile{
@@ -454,6 +519,11 @@ hr{
 
         padding-left: 12px;
 
+        min-width: 375px;
+        max-width: 375px;
+
+        text-overflow: ellipsis;
+
         img{
           border-radius: 50%;
 
@@ -463,20 +533,50 @@ hr{
             max-width: 64px;
           }
 
-          border: 2px solid $expert-text-color;
-          box-shadow: 0 0 10px rgb($expert-text-color, 0.75);
+          border: 3px solid $expert-text-color;
+          box-shadow: 0 0 15px rgb($expert-text-color, 0.75);
+        }
+
+        .user-info{
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+
+          .name{
+            @extend .header-text;
+
+            font-size: 2rem;
+
+            align-self: start;
+
+            @include mobile{
+              font-size: 1.5rem;
+            }
+          }
+
+          .supporter-status{
+            @extend .bold-text;
+
+            //text-transform: none;
+            justify-self: start;
+
+            color: $expert-text-color;
+            text-shadow: 0 0 15px rgb($expert-text-color, 0.75);
+
+            &.staff{
+              color: #01ebb6;
+              text-shadow: 0 0 10px rgb(#01ebb6, 0.75);
+            }
+
+            &.not{
+              color: $reverse-accent-color;
+              text-shadow: 0 0 10px rgb($reverse-accent-color, 0.75);
+            }
+          }
         }
 
         span{
-          @extend .header-text;
 
-          font-size: 2rem;
-
-          align-self: center;
-
-          @include mobile{
-            font-size: 1.5rem;
-          }
         }
       }
     }
@@ -499,6 +599,8 @@ mat-expansion-panel-header{
 }
 
 .rules {
+  @extend .normal-text;
+
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -507,6 +609,8 @@ mat-expansion-panel-header{
   gap: 6px;
 
   a{
+    @extend .normal-text-bold;
+
     color: $colorful-accent-color !important;
   }
 
@@ -538,7 +642,7 @@ mat-expansion-panel-header{
     gap: 12px;
 
     span{
-      @extend .header-text;
+      @extend .bold-text;
 
       font-size: 1.25rem;
 

@@ -5,4 +5,5 @@ export interface UserData {
   isSupporter: boolean;
   tetrioRole: boolean;
   isTetrioStaff: boolean;
+  isAdmin: any;
 }
