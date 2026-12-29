@@ -225,6 +225,8 @@ public class ArchipelagoController : BaseController
 
         var x = await _context.SaveChangesAsync();
 
+        Console.WriteLine($"Supporter status updated for {x} users");
+
         return Ok($"Supporter status updated for {x} users");
     }
 }
