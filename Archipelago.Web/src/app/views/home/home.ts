@@ -11,12 +11,7 @@ import { environment } from '../../../environments/environment';
 import { MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle } from '@angular/material/expansion';
 
 @Component({
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    MatExpansionPanel,
-    MatExpansionPanelHeader,
-  ],
+  imports: [AsyncPipe, DatePipe, MatExpansionPanel, MatExpansionPanelHeader],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
@@ -30,6 +25,26 @@ export class Home {
 
   protected userGames = signal<string>('');
   protected userWorlds = signal<string>('');
+
+  protected interestEndDate = computed(() => {
+    const ap = this.currentArchipelago.value();
+
+    if (!ap) return new Date(-8640000000000000);
+
+    return new Date(ap.interestCheckEnd);
+  });
+
+  protected startDate = computed(() => {
+    const ap = this.currentArchipelago.value();
+
+    if (!ap) return new Date(-8640000000000000);
+
+    return new Date(ap.startDate);
+  });
+
+  protected currentDate = computed(() => new Date());
+
+  protected isPreparing = computed(() => this.interestEndDate() < this.currentDate() && this.startDate() > this.currentDate(),);
 
   protected currentArchipelago = rxResource({
     stream: () => this.archipelago.getArchipelago().pipe(map((res) => res as ArchipelagoData)),
@@ -125,4 +140,6 @@ export class Home {
       },
     });
   }
+
+  protected readonly DatePipe = DatePipe;
 }

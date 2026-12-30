@@ -88,7 +88,7 @@ public class ArchipelagoController : BaseController
         var isSupporterOrStaff = user.IsTetrioSupporter || user.IsTetrioStaff();
 
         // Only accept new participants, if interest check is active. If not, give ability to leave
-        if (archipelago.InterestCheckStart <= date && archipelago.InterestCheckEnd >= date || archipelago.Participants.Any(x => x.Id == user.Id))
+        if (archipelago.InterestCheckStart < date && archipelago.InterestCheckEnd >= date || archipelago.Participants.Any(x => x.Id == user.Id))
         {
             var participant = archipelago.Participants.FirstOrDefault(x => x.UserID == user.Id);
 
@@ -126,6 +126,21 @@ public class ArchipelagoController : BaseController
 
                 return Ok("Your interest has been noted");
             }
+        }
+
+        if (archipelago.InterestCheckStart < date && archipelago.InterestCheckEnd < date || archipelago.Participants.Any(x => x.Id == user.Id))
+        {
+            var participant = archipelago.Participants.FirstOrDefault(x => x.UserID == user.Id);
+
+            if (participant != null)
+            {
+                _context.Participants.Remove(participant);
+                await _context.SaveChangesAsync();
+
+                return Ok("Your interest has been removed");
+            }
+
+            return Ok();
         }
 
         return BadRequest("The Archipelago is not currently accepting new participants, as interest check has ended");

@@ -134,9 +134,9 @@ public class AuthController : BaseController
                 if(tetrioUser.Username != dbUser.Username)
                     dbUser.Username = detailedTetrioUser.Username;
 
-
                 dbUser.IsTetrioSupporter = detailedTetrioUser.Supporter;
                 dbUser.TetrioRole = detailedTetrioUser.Role;
+                dbUser.AvatarHash = discordUser.Avatar;
 
                 if (dbUser.DiscordId != discordUser.Id)
                     dbUser.DiscordId = discordUser.Id;
@@ -224,7 +224,6 @@ public class AuthController : BaseController
         if(userInfo.Username != user.Username)
         {
             user.Username = userInfo.Username;
-
         }
 
         await _context.SaveChangesAsync();

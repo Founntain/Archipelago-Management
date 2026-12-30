@@ -43,53 +43,64 @@
 
   <div class="archipelago-container">
     <div class="info-container">
-      @if(!currentArchipelago.value()?.isStarted){
-        <div class="interest-check">
-          @if (user$ | async; as user) {
-            <span class="big">There is currently an interest check running for this Archipelago.</span>
-            <span>You need to be a TETR.IO Supporter to Sign Up and to participate.</span>
-            <span>So make sure you have enough duration left, when the AP starts. You will be booted otherwise.</span>
-            <span>You can still revoke your sign-up even when the interest check is ended.</span>
-            <span>Keep in mind, that you can't sign up again tho. If so, ask Founntain in the thread directly.</span>
-          }@else{
-            <span class="big">Please sign in to register for this Archipelago.</span>
-          }
-        </div>
-      }
-      <div class="ap-info-container">
-        @let ap = currentArchipelago.value();
+      @let ap = currentArchipelago.value();
 
-        <img src="assets/ap-logo.png">
-        <div class="ap-info">
-          <span class="title">{{ap?.name}}</span>
-          <hr>
-          <span class="description">{{ap?.description}}</span>
-
-          @let password = archipelagoPassword.value();
-
-          @if(!currentArchipelago.value()?.isStarted){
-            <span class="interest-date">Interest check: <span>{{ap?.interestCheckStart|date:'medium'}}</span> - <span>{{ap?.interestCheckEnd|date:'medium'}}</span></span>
-            <span class="start-date">Start Date: <span>{{ap?.startDate|date:'medium'}}</span></span>
-            <span class="note">date and times are in your local timezone</span>
-
+      @if (ap) {
+        @if(!ap.isStarted){
+          <div class="interest-check">
             @if (user$ | async; as user) {
-              <button class="sign-up-btn" [class]="[isSignedUp() ? '' : 'not']" (click)="toggleSignStatus()">{{ isSignedUp() ? 'Revoke Sign Up' : 'Sign Up' }}</button>
+              @if(isPreparing()){
+                <span class="big">Interest check is over, preparing for Archipelago start.</span>
+                <span>You can still revoke your sign to this AP, before the AP starts.</span>
+                <span>If you think you don't have time, or simply don't want to participate</span>
+                <span class="big">If you do revoke, you can't sign up again for this AP.</span>
+                <span>Password will be shown when the AP is officially started. Keep in mind the shown date, is the planned start</span>
+              } @else {
+                <span class="big">There is currently an interest check running for this Archipelago.</span>
+                <span>You need to be a TETR.IO Supporter to Sign Up and to participate.</span>
+                <span>So make sure you have enough duration left, when the AP starts. You will be booted otherwise.</span>
+                <span>You can still revoke your sign-up even when the interest check is ended.</span>
+                <span>Keep in mind, that you can't sign up again tho. If so, ask Founntain in the thread directly.</span>
+              }
+            }@else{
+              <span class="big">Please sign in to register for this Archipelago.</span>
             }
-          }@else if(currentArchipelago.value()?.isStarted && (password ?? '').length > 0){
-            <span>Archipelago is running</span>
-            <span class="password">Password: <span class="pw">{{password}}</span></span>
-          }
-        </div>
-      </div>
+          </div>
+        }
+        <div class="ap-info-container">
+          <img src="assets/ap-logo.png">
+          <div class="ap-info">
+            <span class="title">{{ap?.name}}</span>
+            <hr>
+            <span class="description">{{ap?.description}}</span>
 
-<!--      @if (isSignedUp() && !currentArchipelago.value()?.isStarted){-->
-<!--        <form class="form">-->
-<!--          <span class="header-text">Your Info</span>-->
-<!--          <textarea class="text-input" placeholder="Games" [value]="userGames()" (input)="userGames.set($any($event.target).value)"></textarea>-->
-<!--          <textarea class="text-input" placeholder="Links for APWorlds" [value]="userWorlds()" (input)="userWorlds.set($any($event.target).value)"></textarea>-->
-<!--          <button class="submit-button" (click)="submitChanges()">Submit Changes</button>-->
-<!--        </form>-->
-<!--      }-->
+            @let password = archipelagoPassword.value();
+
+            @if(!currentArchipelago.value()?.isStarted){
+              <span class="interest-date">Interest check: <span>{{ap?.interestCheckStart|date:'medium'}}</span> - <span>{{ap?.interestCheckEnd|date:'medium'}}</span></span>
+              <span class="start-date">Start Date: <span>{{ap?.startDate|date:'medium'}}</span></span>
+              <span class="note">date and times are in your local timezone</span>
+
+              @if (user$ | async; as user) {
+                <button class="sign-up-btn" [class]="[isSignedUp() ? '' : 'not', isPreparing() && isSignedUp() ? '' : 'preparing']" (click)="toggleSignStatus()">{{ isSignedUp() ? 'Revoke Sign Up' : 'Sign Up' }}</button>
+              }
+            }@else if(currentArchipelago.value()?.isStarted && (password ?? '').length > 0){
+              <span class="normal-text-bold">Archipelago is started and running!</span>
+              <span class="password">Password: <span class="pw">{{password}}</span></span>
+            }
+          </div>
+        </div>
+
+  <!--      @if (isSignedUp() && !currentArchipelago.value()?.isStarted){-->
+  <!--        <form class="form">-->
+  <!--          <span class="header-text">Your Info</span>-->
+  <!--          <textarea class="text-input" placeholder="Games" [value]="userGames()" (input)="userGames.set($any($event.target).value)"></textarea>-->
+  <!--          <textarea class="text-input" placeholder="Links for APWorlds" [value]="userWorlds()" (input)="userWorlds.set($any($event.target).value)"></textarea>-->
+  <!--          <button class="submit-button" (click)="submitChanges()">Submit Changes</button>-->
+  <!--        </form>-->
+  <!--      }-->
+
+      }
     </div>
     <mat-expansion-panel>
       <mat-expansion-panel-header>

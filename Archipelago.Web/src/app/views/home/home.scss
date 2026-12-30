@@ -315,6 +315,8 @@ hr{
       }
 
       .ap-info{
+        @extend .normal-text;
+
         display: flex;
         flex-direction: column;
         gap: 12px;
@@ -361,6 +363,8 @@ hr{
         }
 
         .password{
+          @extend .normal-text-bold;
+
           font-size: 1.25rem;
         }
 
@@ -392,6 +396,10 @@ hr{
 
           &.not{
             background: $wom-container-gradient;
+          }
+
+          &.preparing{
+            display: none;
           }
 
           box-shadow: 0 4px 10px rgba(0, 0, 0, 01);
